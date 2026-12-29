@@ -1,0 +1,6 @@
+{
+  "name": "HelpDesk Lite – IT Support Ticket Tracker",
+  "description": "A clean, modern IT support ticket management dashboard for organising, tracking, categorising, and resolving technical support requests with localStorage persistence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

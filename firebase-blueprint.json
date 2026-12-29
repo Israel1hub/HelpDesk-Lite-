@@ -1,0 +1,326 @@
+{
+  "entities": {
+    "EmployeeRecord": {
+      "title": "EmployeeRecord",
+      "description": "Registered employee allowed to sign in with their verified email and submit private IT support tickets.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Auto-generated employee identifier (e.g., EMP-101)."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Employee full name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "description": "Lowercase work email address verified via email auth."
+        },
+        "department": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Employee department."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether the employee currently has portal access."
+        },
+        "addedAt": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "ISO date when the employee was registered (YYYY-MM-DD)."
+        },
+        "createdByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the IT admin who registered the employee."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the document was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the document was last updated."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email",
+        "department",
+        "active",
+        "addedAt",
+        "createdByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ITAgentRecord": {
+      "title": "ITAgentRecord",
+      "description": "Authorized IT support agent invited by work email with an auto-generated agent ID.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Auto-generated IT agent identifier (e.g., IT-101)."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "IT agent full name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "description": "Lowercase work email address verified via email auth."
+        },
+        "role": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "IT team role or job title."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether the IT agent currently has dashboard access."
+        },
+        "addedAt": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "ISO date when the IT agent was added (YYYY-MM-DD)."
+        },
+        "createdByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the IT admin who added the agent."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the document was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the document was last updated."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email",
+        "role",
+        "active",
+        "addedAt",
+        "createdByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminMembership": {
+      "title": "AdminMembership",
+      "description": "Server-verified mapping linking a Firebase Auth UID to an active IT Agent profile.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the verified IT agent."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "description": "Lowercase verified email matching the invited IT agent record."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "IT agent display name."
+        },
+        "agentId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Referenced document ID in /itAgents."
+        },
+        "role": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Assigned IT agent role."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether this admin session membership is active."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when membership was activated."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when membership was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "name",
+        "agentId",
+        "role",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "IT support ticket submitted by a verified employee or created by an IT admin.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique ticket identifier (e.g., HD-1001)."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Short summary of the technical issue."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 4000,
+          "description": "Detailed description of the problem."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Password", "Hardware", "Network", "Software", "Security"],
+          "description": "Issue category."
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["Low", "Medium", "High", "Critical"],
+          "description": "Ticket urgency level."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["To Do", "In Progress", "Resolved"],
+          "description": "Workflow resolution status."
+        },
+        "requester": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Requester full name."
+        },
+        "requesterEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "description": "Lowercase email of the ticket requester."
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the ticket creator."
+        },
+        "employeeId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Employee ID associated with the request (or IT-CREATED for IT-logged tickets)."
+        },
+        "dateCreated": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "Local display creation date (YYYY-MM-DD)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when ticket was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when ticket was last updated."
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "category",
+        "priority",
+        "status",
+        "requester",
+        "requesterEmail",
+        "ownerUid",
+        "employeeId",
+        "dateCreated",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/employeeDirectory/{employeeId}": {
+      "schema": { "$ref": "EmployeeRecord" },
+      "description": "Registered employees authorized to access the Employee Portal after email verification."
+    },
+    "/itAgents/{agentId}": {
+      "schema": { "$ref": "ITAgentRecord" },
+      "description": "Authorized IT support agents invited by work email."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "AdminMembership" },
+      "description": "Trusted RBAC membership documents keyed by Firebase Auth UID."
+    },
+    "/tickets/{ticketId}": {
+      "schema": { "$ref": "SupportTicket" },
+      "description": "IT support tickets with strict per-employee read isolation and IT-only status/priority management."
+    }
+  }
+}

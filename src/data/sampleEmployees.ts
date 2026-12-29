@@ -1,0 +1,68 @@
+import { EmployeeRecord } from '../types/ticket';
+
+export const SAMPLE_EMPLOYEES: EmployeeRecord[] = [
+  {
+    id: 'EMP-101',
+    name: 'Hannah Patel',
+    email: 'hannah.patel@company.local',
+    department: 'Operations',
+    active: true,
+    addedAt: '2026-01-12',
+  },
+  {
+    id: 'EMP-102',
+    name: 'David Okafor',
+    email: 'david.okafor@company.local',
+    department: 'Sales',
+    active: true,
+    addedAt: '2026-02-04',
+  },
+  {
+    id: 'EMP-103',
+    name: 'Rachel Kim',
+    email: 'rachel.kim@company.local',
+    department: 'Finance',
+    active: true,
+    addedAt: '2026-02-19',
+  },
+  {
+    id: 'EMP-104',
+    name: 'Thomas Wright',
+    email: 'thomas.wright@company.local',
+    department: 'Design',
+    active: true,
+    addedAt: '2026-03-08',
+  },
+  {
+    id: 'EMP-105',
+    name: 'Claire Bennett',
+    email: 'claire.bennett@company.local',
+    department: 'Legal',
+    active: true,
+    addedAt: '2026-04-15',
+  },
+  {
+    id: 'EMP-106',
+    name: 'Samuel Torres',
+    email: 'samuel.torres@company.local',
+    department: 'Facilities',
+    active: true,
+    addedAt: '2026-05-03',
+  },
+  {
+    id: 'EMP-107',
+    name: 'Olivia Brooks',
+    email: 'olivia.brooks@company.local',
+    department: 'Marketing',
+    active: true,
+    addedAt: '2026-06-21',
+  },
+  {
+    id: 'EMP-108',
+    name: 'Liam Murphy',
+    email: 'liam.murphy@company.local',
+    department: 'Analytics',
+    active: true,
+    addedAt: '2026-07-10',
+  },
+];
