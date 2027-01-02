@@ -15,11 +15,6 @@ HelpDesk Lite is a responsive IT support ticket management application built wit
 - **IT Support Dashboard** — Live KPI cards, category and priority breakdowns, Recent Tickets table, full ticket queue with search/filter/sort, inline Priority and Status dropdowns, full edit modal, delete confirmation dialog, CSV export, and explicit **Load Sample Data** seeding (IT admins only).
 - **Responsive Layout** — Standalone top-bar portal for employees; dark navy sidebar with mobile drawer navigation for IT staff.
 
-## Firebase Setup
-
-- **Firebase Project ID**: `tidal-canto-nn72p`
-- **Firestore Database ID**: `ai-studio-helpdeskliteitsu-300b2c56-7893-4a49-955a-b6b682a4a48f`
-- **Bootstrapped IT Admin Email**: `israeloladapo3@gmail.com`
 
 ### Enable Email/Password Sign-In
 Google Sign-In is pre-enabled. To allow Email/Password sign-up and inbox verification links:
@@ -85,23 +80,3 @@ Google Sign-In is pre-enabled. To allow Email/Password sign-up and inbox verific
         ├── EmptyState.tsx
         └── Toast.tsx
 ```
-
-## Running Locally
-
-```bash
-npm install
-npm run dev
-```
-
-Open `http://localhost:3000`.
-
-## Build for Production
-
-```bash
-npm run build
-npm run preview
-```
-
-## Security Note
-
-Security rules are defined in `firestore.rules` and linted with `@firebase/eslint-plugin-security-rules`. Review and tighten them to match your organization's policies before sharing the application broadly.
